@@ -38,6 +38,8 @@ jobs:
         run: |
           sh scripts/install-generator.sh "$RUNNER_TEMP/generator"
           echo "OPENAPI_GENERATOR_JAR=$RUNNER_TEMP/generator/openapi-generator-cli-7.17.0.jar" >> "$GITHUB_ENV"
+      - name: Set the mirror for Maven Central
+        run: sh scripts/use-maven-mirror.sh
       - name: Run the gate
         run: sh scripts/gates.sh
       - name: Run the specs
