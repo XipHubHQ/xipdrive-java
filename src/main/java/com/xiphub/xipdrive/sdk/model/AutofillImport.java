@@ -58,7 +58,7 @@ public class AutofillImport {
 
   public static final String JSON_PROPERTY_ROW_COUNT = "row_count";
   @jakarta.annotation.Nullable
-  private Integer rowCount;
+  private Long rowCount;
 
   public AutofillImport() { 
   }
@@ -159,7 +159,7 @@ public class AutofillImport {
   }
 
 
-  public AutofillImport rowCount(@jakarta.annotation.Nullable Integer rowCount) {
+  public AutofillImport rowCount(@jakarta.annotation.Nullable Long rowCount) {
     this.rowCount = rowCount;
     return this;
   }
@@ -173,14 +173,14 @@ public class AutofillImport {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getRowCount() {
+  public Long getRowCount() {
     return rowCount;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRowCount(@jakarta.annotation.Nullable Integer rowCount) {
+  public void setRowCount(@jakarta.annotation.Nullable Long rowCount) {
     this.rowCount = rowCount;
   }
 

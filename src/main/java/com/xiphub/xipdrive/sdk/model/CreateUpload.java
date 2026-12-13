@@ -37,7 +37,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 public class CreateUpload {
   public static final String JSON_PROPERTY_SIZE_BYTES = "size_bytes";
   @jakarta.annotation.Nonnull
-  private Integer sizeBytes;
+  private Long sizeBytes;
 
   public static final String JSON_PROPERTY_MEDIA_TYPE = "media_type";
   @jakarta.annotation.Nullable
@@ -46,7 +46,7 @@ public class CreateUpload {
   public CreateUpload() { 
   }
 
-  public CreateUpload sizeBytes(@jakarta.annotation.Nonnull Integer sizeBytes) {
+  public CreateUpload sizeBytes(@jakarta.annotation.Nonnull Long sizeBytes) {
     this.sizeBytes = sizeBytes;
     return this;
   }
@@ -60,14 +60,14 @@ public class CreateUpload {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getSizeBytes() {
+  public Long getSizeBytes() {
     return sizeBytes;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSizeBytes(@jakarta.annotation.Nonnull Integer sizeBytes) {
+  public void setSizeBytes(@jakarta.annotation.Nonnull Long sizeBytes) {
     this.sizeBytes = sizeBytes;
   }
 

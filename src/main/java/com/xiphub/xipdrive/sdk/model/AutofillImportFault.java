@@ -43,11 +43,11 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 public class AutofillImportFault {
   public static final String JSON_PROPERTY_LINE = "line";
   @jakarta.annotation.Nullable
-  private Integer line;
+  private Long line;
 
   public static final String JSON_PROPERTY_COLUMN = "column";
   @jakarta.annotation.Nullable
-  private Integer column;
+  private Long column;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @jakarta.annotation.Nonnull
@@ -71,12 +71,12 @@ public class AutofillImportFault {
 
   public static final String JSON_PROPERTY_EARLIER_LINE = "earlier_line";
   @jakarta.annotation.Nullable
-  private Integer earlierLine;
+  private Long earlierLine;
 
   public AutofillImportFault() { 
   }
 
-  public AutofillImportFault line(@jakarta.annotation.Nullable Integer line) {
+  public AutofillImportFault line(@jakarta.annotation.Nullable Long line) {
     this.line = line;
     return this;
   }
@@ -89,19 +89,19 @@ public class AutofillImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getLine() {
+  public Long getLine() {
     return line;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLine(@jakarta.annotation.Nullable Integer line) {
+  public void setLine(@jakarta.annotation.Nullable Long line) {
     this.line = line;
   }
 
 
-  public AutofillImportFault column(@jakarta.annotation.Nullable Integer column) {
+  public AutofillImportFault column(@jakarta.annotation.Nullable Long column) {
     this.column = column;
     return this;
   }
@@ -114,14 +114,14 @@ public class AutofillImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_COLUMN, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getColumn() {
+  public Long getColumn() {
     return column;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_COLUMN, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setColumn(@jakarta.annotation.Nullable Integer column) {
+  public void setColumn(@jakarta.annotation.Nullable Long column) {
     this.column = column;
   }
 
@@ -246,7 +246,7 @@ public class AutofillImportFault {
   }
 
 
-  public AutofillImportFault earlierLine(@jakarta.annotation.Nullable Integer earlierLine) {
+  public AutofillImportFault earlierLine(@jakarta.annotation.Nullable Long earlierLine) {
     this.earlierLine = earlierLine;
     return this;
   }
@@ -259,14 +259,14 @@ public class AutofillImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_EARLIER_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getEarlierLine() {
+  public Long getEarlierLine() {
     return earlierLine;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_EARLIER_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setEarlierLine(@jakarta.annotation.Nullable Integer earlierLine) {
+  public void setEarlierLine(@jakarta.annotation.Nullable Long earlierLine) {
     this.earlierLine = earlierLine;
   }
 

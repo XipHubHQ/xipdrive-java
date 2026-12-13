@@ -49,11 +49,11 @@ public class Upload {
 
   public static final String JSON_PROPERTY_SIZE_BYTES = "size_bytes";
   @jakarta.annotation.Nonnull
-  private Integer sizeBytes;
+  private Long sizeBytes;
 
   public static final String JSON_PROPERTY_PART_SIZE_BYTES = "part_size_bytes";
   @jakarta.annotation.Nonnull
-  private Integer partSizeBytes;
+  private Long partSizeBytes;
 
   public static final String JSON_PROPERTY_PART_COUNT = "part_count";
   @jakarta.annotation.Nonnull
@@ -94,7 +94,7 @@ public class Upload {
   }
 
 
-  public Upload sizeBytes(@jakarta.annotation.Nonnull Integer sizeBytes) {
+  public Upload sizeBytes(@jakarta.annotation.Nonnull Long sizeBytes) {
     this.sizeBytes = sizeBytes;
     return this;
   }
@@ -108,19 +108,19 @@ public class Upload {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getSizeBytes() {
+  public Long getSizeBytes() {
     return sizeBytes;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSizeBytes(@jakarta.annotation.Nonnull Integer sizeBytes) {
+  public void setSizeBytes(@jakarta.annotation.Nonnull Long sizeBytes) {
     this.sizeBytes = sizeBytes;
   }
 
 
-  public Upload partSizeBytes(@jakarta.annotation.Nonnull Integer partSizeBytes) {
+  public Upload partSizeBytes(@jakarta.annotation.Nonnull Long partSizeBytes) {
     this.partSizeBytes = partSizeBytes;
     return this;
   }
@@ -134,14 +134,14 @@ public class Upload {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_PART_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getPartSizeBytes() {
+  public Long getPartSizeBytes() {
     return partSizeBytes;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_PART_SIZE_BYTES, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setPartSizeBytes(@jakarta.annotation.Nonnull Integer partSizeBytes) {
+  public void setPartSizeBytes(@jakarta.annotation.Nonnull Long partSizeBytes) {
     this.partSizeBytes = partSizeBytes;
   }
 

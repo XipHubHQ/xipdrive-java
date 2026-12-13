@@ -44,11 +44,11 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 public class ImportFault {
   public static final String JSON_PROPERTY_LINE = "line";
   @jakarta.annotation.Nullable
-  private Integer line;
+  private Long line;
 
   public static final String JSON_PROPERTY_COLUMN = "column";
   @jakarta.annotation.Nullable
-  private Integer column;
+  private Long column;
 
   public static final String JSON_PROPERTY_REASON = "reason";
   @jakarta.annotation.Nonnull
@@ -76,12 +76,12 @@ public class ImportFault {
 
   public static final String JSON_PROPERTY_LIMIT = "limit";
   @jakarta.annotation.Nullable
-  private Integer limit;
+  private Long limit;
 
   public ImportFault() { 
   }
 
-  public ImportFault line(@jakarta.annotation.Nullable Integer line) {
+  public ImportFault line(@jakarta.annotation.Nullable Long line) {
     this.line = line;
     return this;
   }
@@ -94,19 +94,19 @@ public class ImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getLine() {
+  public Long getLine() {
     return line;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLine(@jakarta.annotation.Nullable Integer line) {
+  public void setLine(@jakarta.annotation.Nullable Long line) {
     this.line = line;
   }
 
 
-  public ImportFault column(@jakarta.annotation.Nullable Integer column) {
+  public ImportFault column(@jakarta.annotation.Nullable Long column) {
     this.column = column;
     return this;
   }
@@ -119,14 +119,14 @@ public class ImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_COLUMN, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getColumn() {
+  public Long getColumn() {
     return column;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_COLUMN, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setColumn(@jakarta.annotation.Nullable Integer column) {
+  public void setColumn(@jakarta.annotation.Nullable Long column) {
     this.column = column;
   }
 
@@ -275,7 +275,7 @@ public class ImportFault {
   }
 
 
-  public ImportFault limit(@jakarta.annotation.Nullable Integer limit) {
+  public ImportFault limit(@jakarta.annotation.Nullable Long limit) {
     this.limit = limit;
     return this;
   }
@@ -289,14 +289,14 @@ public class ImportFault {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_LIMIT, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getLimit() {
+  public Long getLimit() {
     return limit;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_LIMIT, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLimit(@jakarta.annotation.Nullable Integer limit) {
+  public void setLimit(@jakarta.annotation.Nullable Long limit) {
     this.limit = limit;
   }
 

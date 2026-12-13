@@ -47,7 +47,7 @@ public class AutofillSetsDataInnerLastImport {
 
   public static final String JSON_PROPERTY_ROW_COUNT = "row_count";
   @jakarta.annotation.Nonnull
-  private Integer rowCount;
+  private Long rowCount;
 
   public AutofillSetsDataInnerLastImport() { 
   }
@@ -100,7 +100,7 @@ public class AutofillSetsDataInnerLastImport {
   }
 
 
-  public AutofillSetsDataInnerLastImport rowCount(@jakarta.annotation.Nonnull Integer rowCount) {
+  public AutofillSetsDataInnerLastImport rowCount(@jakarta.annotation.Nonnull Long rowCount) {
     this.rowCount = rowCount;
     return this;
   }
@@ -114,14 +114,14 @@ public class AutofillSetsDataInnerLastImport {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getRowCount() {
+  public Long getRowCount() {
     return rowCount;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ROW_COUNT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setRowCount(@jakarta.annotation.Nonnull Integer rowCount) {
+  public void setRowCount(@jakarta.annotation.Nonnull Long rowCount) {
     this.rowCount = rowCount;
   }
 

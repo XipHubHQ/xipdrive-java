@@ -39,7 +39,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 public class ImportUnnamed {
   public static final String JSON_PROPERTY_COUNT = "count";
   @jakarta.annotation.Nonnull
-  private Integer count;
+  private Long count;
 
   public static final String JSON_PROPERTY_FIRST = "first";
   @jakarta.annotation.Nonnull
@@ -48,7 +48,7 @@ public class ImportUnnamed {
   public ImportUnnamed() { 
   }
 
-  public ImportUnnamed count(@jakarta.annotation.Nonnull Integer count) {
+  public ImportUnnamed count(@jakarta.annotation.Nonnull Long count) {
     this.count = count;
     return this;
   }
@@ -62,14 +62,14 @@ public class ImportUnnamed {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getCount() {
+  public Long getCount() {
     return count;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setCount(@jakarta.annotation.Nonnull Integer count) {
+  public void setCount(@jakarta.annotation.Nonnull Long count) {
     this.count = count;
   }
 

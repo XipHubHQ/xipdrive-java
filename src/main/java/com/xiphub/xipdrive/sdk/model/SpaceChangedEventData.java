@@ -48,7 +48,7 @@ public class SpaceChangedEventData {
 
   public static final String JSON_PROPERTY_SEQ = "seq";
   @jakarta.annotation.Nonnull
-  private Integer seq;
+  private Long seq;
 
   public static final String JSON_PROPERTY_CHANGE_ID = "change_id";
   @jakarta.annotation.Nonnull
@@ -97,7 +97,7 @@ public class SpaceChangedEventData {
   }
 
 
-  public SpaceChangedEventData seq(@jakarta.annotation.Nonnull Integer seq) {
+  public SpaceChangedEventData seq(@jakarta.annotation.Nonnull Long seq) {
     this.seq = seq;
     return this;
   }
@@ -110,14 +110,14 @@ public class SpaceChangedEventData {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_SEQ, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getSeq() {
+  public Long getSeq() {
     return seq;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SEQ, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSeq(@jakarta.annotation.Nonnull Integer seq) {
+  public void setSeq(@jakarta.annotation.Nonnull Long seq) {
     this.seq = seq;
   }
 

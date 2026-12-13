@@ -71,7 +71,7 @@ public class Item {
 
   public static final String JSON_PROPERTY_SIZE_BYTES = "size_bytes";
   @jakarta.annotation.Nullable
-  private Integer sizeBytes;
+  private Long sizeBytes;
 
   public static final String JSON_PROPERTY_MEDIA_TYPE = "media_type";
   @jakarta.annotation.Nullable
@@ -232,7 +232,7 @@ public class Item {
   }
 
 
-  public Item sizeBytes(@jakarta.annotation.Nullable Integer sizeBytes) {
+  public Item sizeBytes(@jakarta.annotation.Nullable Long sizeBytes) {
     this.sizeBytes = sizeBytes;
     return this;
   }
@@ -246,14 +246,14 @@ public class Item {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getSizeBytes() {
+  public Long getSizeBytes() {
     return sizeBytes;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SIZE_BYTES, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSizeBytes(@jakarta.annotation.Nullable Integer sizeBytes) {
+  public void setSizeBytes(@jakarta.annotation.Nullable Long sizeBytes) {
     this.sizeBytes = sizeBytes;
   }
 

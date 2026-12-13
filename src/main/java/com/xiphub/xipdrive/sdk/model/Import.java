@@ -56,15 +56,15 @@ public class Import {
 
   public static final String JSON_PROPERTY_LINES = "lines";
   @jakarta.annotation.Nullable
-  private Integer lines;
+  private Long lines;
 
   public static final String JSON_PROPERTY_MADE = "made";
   @jakarta.annotation.Nonnull
-  private Integer made;
+  private Long made;
 
   public static final String JSON_PROPERTY_SKIPPED = "skipped";
   @jakarta.annotation.Nonnull
-  private Integer skipped;
+  private Long skipped;
 
   public static final String JSON_PROPERTY_UNNAMED = "unnamed";
   @jakarta.annotation.Nullable
@@ -76,7 +76,7 @@ public class Import {
 
   public static final String JSON_PROPERTY_STOPPED_LINE = "stopped_line";
   @jakarta.annotation.Nullable
-  private Integer stoppedLine;
+  private Long stoppedLine;
 
   public static final String JSON_PROPERTY_STOPPED_BY = "stopped_by";
   @jakarta.annotation.Nullable
@@ -137,7 +137,7 @@ public class Import {
   }
 
 
-  public Import lines(@jakarta.annotation.Nullable Integer lines) {
+  public Import lines(@jakarta.annotation.Nullable Long lines) {
     this.lines = lines;
     return this;
   }
@@ -151,19 +151,19 @@ public class Import {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_LINES, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getLines() {
+  public Long getLines() {
     return lines;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_LINES, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setLines(@jakarta.annotation.Nullable Integer lines) {
+  public void setLines(@jakarta.annotation.Nullable Long lines) {
     this.lines = lines;
   }
 
 
-  public Import made(@jakarta.annotation.Nonnull Integer made) {
+  public Import made(@jakarta.annotation.Nonnull Long made) {
     this.made = made;
     return this;
   }
@@ -177,19 +177,19 @@ public class Import {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_MADE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getMade() {
+  public Long getMade() {
     return made;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_MADE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMade(@jakarta.annotation.Nonnull Integer made) {
+  public void setMade(@jakarta.annotation.Nonnull Long made) {
     this.made = made;
   }
 
 
-  public Import skipped(@jakarta.annotation.Nonnull Integer skipped) {
+  public Import skipped(@jakarta.annotation.Nonnull Long skipped) {
     this.skipped = skipped;
     return this;
   }
@@ -203,14 +203,14 @@ public class Import {
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_SKIPPED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getSkipped() {
+  public Long getSkipped() {
     return skipped;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_SKIPPED, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setSkipped(@jakarta.annotation.Nonnull Integer skipped) {
+  public void setSkipped(@jakarta.annotation.Nonnull Long skipped) {
     this.skipped = skipped;
   }
 
@@ -263,7 +263,7 @@ public class Import {
   }
 
 
-  public Import stoppedLine(@jakarta.annotation.Nullable Integer stoppedLine) {
+  public Import stoppedLine(@jakarta.annotation.Nullable Long stoppedLine) {
     this.stoppedLine = stoppedLine;
     return this;
   }
@@ -276,14 +276,14 @@ public class Import {
   @jakarta.annotation.Nullable
   @JsonProperty(value = JSON_PROPERTY_STOPPED_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public Integer getStoppedLine() {
+  public Long getStoppedLine() {
     return stoppedLine;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_STOPPED_LINE, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setStoppedLine(@jakarta.annotation.Nullable Integer stoppedLine) {
+  public void setStoppedLine(@jakarta.annotation.Nullable Long stoppedLine) {
     this.stoppedLine = stoppedLine;
   }
 

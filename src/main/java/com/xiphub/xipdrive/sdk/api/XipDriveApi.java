@@ -3427,7 +3427,7 @@ public class XipDriveApi {
    */
   public String listAuditEvents(APIListAuditEventsRequest apiRequest, Map<String, String> headers) throws ApiException {
     @jakarta.annotation.Nullable
-    Integer after = apiRequest.after();
+    Long after = apiRequest.after();
     @jakarta.annotation.Nullable
     Integer limit = apiRequest.limit();
     return listAuditEvents(after, limit, headers);
@@ -3453,7 +3453,7 @@ public class XipDriveApi {
    * @throws ApiException if fails to make API call
    */
   public ApiResponse<String> listAuditEventsWithHttpInfo(APIListAuditEventsRequest apiRequest, Map<String, String> headers) throws ApiException {
-    Integer after = apiRequest.after();
+    Long after = apiRequest.after();
     Integer limit = apiRequest.limit();
     return listAuditEventsWithHttpInfo(after, limit, headers);
   }
@@ -3466,7 +3466,7 @@ public class XipDriveApi {
    * @return String
    * @throws ApiException if fails to make API call
    */
-  public String listAuditEvents(@jakarta.annotation.Nullable Integer after, @jakarta.annotation.Nullable Integer limit) throws ApiException {
+  public String listAuditEvents(@jakarta.annotation.Nullable Long after, @jakarta.annotation.Nullable Integer limit) throws ApiException {
     return listAuditEvents(after, limit, null);
   }
 
@@ -3479,7 +3479,7 @@ public class XipDriveApi {
    * @return String
    * @throws ApiException if fails to make API call
    */
-  public String listAuditEvents(@jakarta.annotation.Nullable Integer after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
+  public String listAuditEvents(@jakarta.annotation.Nullable Long after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
     ApiResponse<String> localVarResponse = listAuditEventsWithHttpInfo(after, limit, headers);
     return localVarResponse.getData();
   }
@@ -3492,7 +3492,7 @@ public class XipDriveApi {
    * @return {@code ApiResponse<String>}
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<String> listAuditEventsWithHttpInfo(@jakarta.annotation.Nullable Integer after, @jakarta.annotation.Nullable Integer limit) throws ApiException {
+  public ApiResponse<String> listAuditEventsWithHttpInfo(@jakarta.annotation.Nullable Long after, @jakarta.annotation.Nullable Integer limit) throws ApiException {
     return listAuditEventsWithHttpInfo(after, limit, null);
   }
 
@@ -3505,7 +3505,7 @@ public class XipDriveApi {
    * @return {@code ApiResponse<String>}
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<String> listAuditEventsWithHttpInfo(@jakarta.annotation.Nullable Integer after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
+  public ApiResponse<String> listAuditEventsWithHttpInfo(@jakarta.annotation.Nullable Long after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
     HttpRequest.Builder localVarRequestBuilder = listAuditEventsRequestBuilder(after, limit, headers);
     try {
       HttpResponse<InputStream> localVarResponse =
@@ -3549,7 +3549,7 @@ public class XipDriveApi {
     }
   }
 
-  private HttpRequest.Builder listAuditEventsRequestBuilder(@jakarta.annotation.Nullable Integer after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder listAuditEventsRequestBuilder(@jakarta.annotation.Nullable Long after, @jakarta.annotation.Nullable Integer limit, Map<String, String> headers) throws ApiException {
 
     HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3591,7 +3591,7 @@ public class XipDriveApi {
 
   public static final class APIListAuditEventsRequest {
     @jakarta.annotation.Nullable
-    private Integer after; // The sequence number of the last event already read; 0 for the first. (optional, default to 0)
+    private Long after; // The sequence number of the last event already read; 0 for the first. (optional, default to 0)
     @jakarta.annotation.Nullable
     private Integer limit; // Events per page, 1 to 1000; 500 unless given. (optional, default to 500)
 
@@ -3600,7 +3600,7 @@ public class XipDriveApi {
       this.limit = builder.limit;
     }
     @jakarta.annotation.Nullable
-    public Integer after() {
+    public Long after() {
       return after;
     }
     @jakarta.annotation.Nullable
@@ -3612,10 +3612,10 @@ public class XipDriveApi {
     }
 
     public static class Builder {
-      private Integer after;
+      private Long after;
       private Integer limit;
 
-      public Builder after(@jakarta.annotation.Nullable Integer after) {
+      public Builder after(@jakarta.annotation.Nullable Long after) {
         this.after = after;
         return this;
       }

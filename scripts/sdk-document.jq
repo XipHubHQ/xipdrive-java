@@ -222,6 +222,10 @@ def reachable($document):
     then .description as $text | .anyOf[0] += {description: $text} | del(.description)
     else . end)
 
+# An integer whose maximum passes 32 bits, such as a file's size_bytes, is marked int64, so that the
+# generator types it as a Long: the document gives its maximum and no format.
+| walk(if type == "object" and .type? == "integer" and (.maximum? // 0) > 2147483647 then .format = "int64" else . end)
+
 # Each generated file's header carries the document's description: its first paragraph alone keeps
 # it to what the API is, so that a new entry in the changelog changes no generated file.
 | .info.description |= split("\n\n")[0]

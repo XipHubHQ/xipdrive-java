@@ -63,6 +63,21 @@ class AnswersTest {
   }
 
   @Test
+  void aSizePastThirtyTwoBitsIsReadAndSent() throws ApiException, JsonProcessingException {
+    long size = 3_000_000_000L;
+    String file =
+        "{\"id\":\"" + ID + "\",\"type\":\"file\",\"name\":\"notes.txt\",\"size_bytes\":" + size + "}";
+    StandIn upload = StandIn.answering(201, "{\"id\":\"" + ID + "\",\"size_bytes\":" + size + "}");
+
+    Item item = clientOf(StandIn.answering(200, file)).getItem(ID);
+    Upload opened = clientOf(upload).createFileUpload("open-1", new CreateUpload().sizeBytes(size));
+
+    assertEquals(Long.valueOf(size), item.getSizeBytes());
+    assertEquals(Long.valueOf(size), opened.getSizeBytes());
+    assertEquals(size, sent(upload, 0).path("size_bytes").longValue());
+  }
+
+  @Test
   void anEventOfATypeTheSdkWasMadeBeforeIsReadWithItsData() throws ApiException {
     String body =
         "{\"id\":\"" + ID + "\",\"type\":\"file.signed\",\"api_version\":\"2026-09-26\","
@@ -78,8 +93,8 @@ class AnswersTest {
   void theAuditTrailsLinesAreAnsweredAsTheyCame() throws ApiException {
     String lines = "{\"kind\":\"event\",\"seq\":41}\n{\"kind\":\"checkpoint\",\"seq\":41}\n";
 
-    assertEquals(lines, clientOf(StandIn.answering(200, lines)).listAuditEvents(40, 500));
-    assertEquals("", clientOf(StandIn.answering(200, "")).listAuditEvents(41, 500));
+    assertEquals(lines, clientOf(StandIn.answering(200, lines)).listAuditEvents(40L, 500));
+    assertEquals("", clientOf(StandIn.answering(200, "")).listAuditEvents(41L, 500));
   }
 
   @Test

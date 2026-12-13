@@ -64,7 +64,7 @@ class ContractTest {
               (client, example) -> client.listFolderItems(ID, 20, null, "cursor")),
           entry("getItem", (client, example) -> client.getItem(ID)),
           entry("getFileContent", (client, example) -> client.getFileContent(ID, "true")),
-          entry("listAuditEvents", (client, example) -> client.listAuditEvents(41, 500)),
+          entry("listAuditEvents", (client, example) -> client.listAuditEvents(41L, 500)),
           entry("getAuditPublicKey", (client, example) -> client.getAuditPublicKey()),
           entry(
               "listEvents",
