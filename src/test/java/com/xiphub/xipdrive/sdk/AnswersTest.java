@@ -167,13 +167,15 @@ class AnswersTest {
   }
 
   @Test
-  void aTypeSetToNoneIsSentAsNull() throws ApiException, JsonProcessingException {
+  void aTypeIsTakenOffOnlyWhenNullIsSaid() throws ApiException, JsonProcessingException {
     StandIn standIn = StandIn.answering(200, "{\"values\":[]}");
 
-    clientOf(standIn).setFileType(ID, "type-1", new SetType().docTypeId(null));
+    clientOf(standIn).setFileType(ID, "type-1", new SetType());
+    clientOf(standIn).setFileType(ID, "type-2", new SetType().docTypeId(null));
 
-    assertTrue(sent(standIn, 0).path("doc_type_id").isNull());
-    assertTrue(sent(standIn, 0).has("doc_type_id"));
+    assertFalse(sent(standIn, 0).has("doc_type_id"));
+    assertTrue(sent(standIn, 1).path("doc_type_id").isNull());
+    assertTrue(sent(standIn, 1).has("doc_type_id"));
   }
 
   @Test

@@ -101,7 +101,7 @@ def reachable($document):
 
 # A member a request may leave out or set to null, each meaning its own, is marked x-nullable: only
 # so does the generator keep the two apart, which it loses on a reference that may be null. The one
-# such member is a completed file upload's doc_type_id.
+# such member of the document is a completed file upload's doc_type_id.
 | [.components.schemas | to_entries[] | .key as $name | .value as $schema
     | ($schema.properties // {}) | to_entries[] | .key as $member
     | select(((.value.anyOf? // []) | any(.type? == "null")) or (.value.type? | type) == "array")
@@ -113,6 +113,17 @@ def reachable($document):
   then error("openapi.json's optional members that may be null aren't a completed file upload's doc_type_id alone: see how the SDK should write them before generating it")
   else . end
 | .components.schemas.CompleteFileUpload.properties.doc_type_id = {type: "string", description: $type.description, "x-nullable": true}
+
+# A doc_type_id of null takes a file's type off, and the document has a change of type name the
+# member, so only a caller who says null may send it. The generator writes a required member as null
+# when unset, so it reads this one as optional: unset, it is left out and the API refuses the request.
+| .components.schemas.SetType.properties.doc_type_id as $set
+| if .components.schemas.SetType.required != ["doc_type_id"]
+    or $set.anyOf != [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]
+  then error("openapi.json's SetType isn't a required doc_type_id that may be null: see how the SDK should write it before generating it")
+  else . end
+| .components.schemas.SetType.properties.doc_type_id = {type: "string", description: $set.description, "x-nullable": true}
+| del(.components.schemas.SetType.required)
 
 # An event is one of the bodies the webhooks carry, and a list may hold a type the SDK was made
 # before, as the document's Additions rule allows: Event becomes what every event holds, its data

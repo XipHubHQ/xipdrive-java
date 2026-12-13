@@ -26,6 +26,10 @@ import com.xiphub.xipdrive.sdk.model.SetTypeValuesInner;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.openapitools.jackson.nullable.JsonNullable;
+import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -40,8 +44,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.17.0")
 public class SetType {
   public static final String JSON_PROPERTY_DOC_TYPE_ID = "doc_type_id";
-  @jakarta.annotation.Nonnull
-  private String docTypeId;
+  private JsonNullable<String> docTypeId = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_VALUES = "values";
   @jakarta.annotation.Nullable
@@ -54,27 +57,35 @@ public class SetType {
   public SetType() { 
   }
 
-  public SetType docTypeId(@jakarta.annotation.Nonnull String docTypeId) {
-    this.docTypeId = docTypeId;
+  public SetType docTypeId(@jakarta.annotation.Nullable String docTypeId) {
+    this.docTypeId = JsonNullable.<String>of(docTypeId);
     return this;
   }
 
   /**
-   * Get docTypeId
+   * The team's document type, or null for none.
    * @return docTypeId
    */
-  @jakarta.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_DOC_TYPE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @jakarta.annotation.Nullable
+  @JsonIgnore
   public String getDocTypeId() {
-    return docTypeId;
+        return docTypeId.orElse(null);
   }
 
+  @JsonProperty(value = JSON_PROPERTY_DOC_TYPE_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  @JsonProperty(value = JSON_PROPERTY_DOC_TYPE_ID, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setDocTypeId(@jakarta.annotation.Nonnull String docTypeId) {
+  public JsonNullable<String> getDocTypeId_JsonNullable() {
+    return docTypeId;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_DOC_TYPE_ID)
+  public void setDocTypeId_JsonNullable(JsonNullable<String> docTypeId) {
     this.docTypeId = docTypeId;
+  }
+
+  public void setDocTypeId(@jakarta.annotation.Nullable String docTypeId) {
+    this.docTypeId = JsonNullable.<String>of(docTypeId);
   }
 
 
@@ -146,14 +157,25 @@ public class SetType {
       return false;
     }
     SetType setType = (SetType) o;
-    return Objects.equals(this.docTypeId, setType.docTypeId) &&
+    return equalsNullable(this.docTypeId, setType.docTypeId) &&
         Objects.equals(this.values, setType.values) &&
         Objects.equals(this.confirmEndsNow, setType.confirmEndsNow);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(docTypeId, values, confirmEndsNow);
+    return Objects.hash(hashCodeNullable(docTypeId), values, confirmEndsNow);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
