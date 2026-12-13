@@ -1805,6 +1805,13 @@ public class XipDriveApi {
         memberVarResponseInterceptor.accept(localVarResponse);
       }
       try {
+        if (localVarResponse.statusCode() >= 200 && localVarResponse.statusCode() < 400
+            && localVarResponse.statusCode() != 302) {
+          localVarResponse.body().close();
+          // The body is in no error: it may hold an address.
+          throw new ApiException(
+              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+        }
         if (localVarResponse.statusCode() != 302) {
           throw getApiException("getFileContent", localVarResponse);
         }
@@ -3530,6 +3537,18 @@ public class XipDriveApi {
         String responseBody =
             new String(localVarResponse.body().readAllBytes(), StandardCharsets.UTF_8);
         String responseValue = responseBody;
+        for (String line : responseBody.split("\n")) {
+          com.fasterxml.jackson.databind.JsonNode read = null;
+          try {
+            read = line.isBlank() ? memberVarObjectMapper.createObjectNode() : memberVarObjectMapper.readTree(line);
+          } catch (IOException | RuntimeException unread) {
+            // Nothing of the reader's error is kept: it may quote the answer.
+          }
+          if (read == null || !read.isObject()) {
+            throw new ApiException(
+                localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+          }
+        }
         
         localVarResponse.body().close();
 

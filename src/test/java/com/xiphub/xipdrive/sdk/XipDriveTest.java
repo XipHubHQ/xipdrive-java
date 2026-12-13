@@ -174,6 +174,22 @@ class XipDriveTest {
   }
 
   @Test
+  void aDownloadsOtherAnswersAreErrorsThatQuoteNothing() {
+    for (int status : new int[] {200, 204, 301, 303, 307, 308}) {
+      StandIn standIn =
+          StandIn.answering(status, "https://storage.example.com/a?signature=example");
+
+      ApiException thrown =
+          assertThrows(ApiException.class, () -> clientOf(standIn).getFileContent(ID, null));
+
+      assertEquals("The answer could not be read.", thrown.getMessage());
+      assertEquals(status, thrown.getCode());
+      assertEquals(null, thrown.getResponseBody());
+      assertEquals(null, thrown.getCause());
+    }
+  }
+
+  @Test
   void aCallWaitsNinetySecondsUnlessToldAnotherTime() throws ApiException {
     StandIn usual = StandIn.answering(200, ITEM);
     StandIn shorter = StandIn.answering(200, ITEM);

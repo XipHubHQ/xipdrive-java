@@ -52,15 +52,17 @@ fi
 generator generate -g java -i "$work/openapi.json" -o . -c openapi-generator.yaml
 
 # Each call is held to its time whole, and a reader's error never leaves it. As generated, a call is
-# sent with Java's request timeout, which ends once the answer's headers are in, so each goes through
-# WholeCall, the SDK's own, which waits for the whole answer within that time. The JSON reader's own
-# error, which may quote the answer, would be thrown as the call's cause: an answer that can't be
-# read, an empty one or null too, is thrown as an error that quotes nothing. And an answer's bytes
-# became text by the machine's own character set, where the API writes UTF-8: each call's, and the
-# error's for an answer that wasn't a success, are read as UTF-8. Each call of the generated document
-# takes the first and the last, and the error and the import one each. Two calls answer otherwise: a
-# download's 302 is its answer, the signed address in Location, and the audit trail's JSON lines are
-# answered as they came, an empty range as an empty string. Or the run stops here.
+# sent with Java's request timeout, which ends once the answer's headers are in, so each goes
+# through WholeCall, the SDK's own, which waits for the whole answer within that time. The JSON
+# reader's own error, which may quote the answer, would be thrown as the call's cause: an answer
+# that can't be read, an empty one or null too, is thrown as an error that quotes nothing. And an
+# answer's bytes became text by the machine's own character set, where the API writes UTF-8: each
+# call's, and the error's for an answer that wasn't a success, are read as UTF-8. Each call of the
+# generated document takes the first and the last, and the error and the import one each. Two calls
+# answer otherwise: a download's 302 is its answer, the signed address in Location, and no other
+# answer of a download's below 400 is one, its body in no error; and the audit trail's lines are
+# answered as they came, each a JSON object, an empty range as an empty string. Or the run stops
+# here.
 calls=$(jq '[.paths[][] | objects | select(has("operationId"))] | length' "$work/openapi.json")
 if ! awk -v calls="$calls" '
     /^import java\.nio\.channels\.Pipe;$/ {
@@ -85,6 +87,13 @@ if ! awk -v calls="$calls" '
         print closeLine
         next
       }
+      print "        if (localVarResponse.statusCode() >= 200 && localVarResponse.statusCode() < 400"
+      print "            && localVarResponse.statusCode() != 302) {"
+      print "          localVarResponse.body().close();"
+      print "          // The body is in no error: it may hold an address."
+      print "          throw new ApiException("
+      print "              localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+      print "        }"
       print "        if (localVarResponse.statusCode() != 302) {"
       print thrownLine
       print closeLine
@@ -143,6 +152,18 @@ if ! awk -v calls="$calls" '
       type = $1
       if (audit && type == "String") {
         print "        String responseValue = responseBody;"
+        print "        for (String line : responseBody.split(\"\\n\")) {"
+        print "          com.fasterxml.jackson.databind.JsonNode read = null;"
+        print "          try {"
+        print "            read = line.isBlank() ? memberVarObjectMapper.createObjectNode() : memberVarObjectMapper.readTree(line);"
+        print "          } catch (IOException | RuntimeException unread) {"
+        print "            // Nothing of the reader\047s error is kept: it may quote the answer."
+        print "          }"
+        print "          if (read == null || !read.isObject()) {"
+        print "            throw new ApiException("
+        print "                localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+        print "          }"
+        print "        }"
         audit = 0
         lines++
         next
@@ -172,6 +193,21 @@ if ! awk -v calls="$calls" '
   exit 1
 fi
 cat "$work/XipDriveApi.java" > "$sources/api/XipDriveApi.java"
+
+# The JSON reader takes the first value of an answer and leaves what follows it: an answer with
+# anything after its value can't be read either.
+if ! awk '
+    { print }
+    $0 == "    mapper.configure(DeserializationFeature.FAIL_ON_INVALID_SUBTYPE, false);" {
+      print "    mapper.configure(DeserializationFeature.FAIL_ON_TRAILING_TOKENS, true);"
+      added++
+    }
+    END { exit added != 1 }
+  ' "$sources/ApiClient.java" > "$work/ApiClient.java"; then
+  echo "openapi-generator wrote ApiClient another way: see how to refuse what follows an answer." >&2
+  exit 1
+fi
+cat "$work/ApiClient.java" > "$sources/ApiClient.java"
 
 # The generator writes a comment's characters as HTML entities, and a type's angle brackets bare
 # would break the Javadoc: each comment's entities are written back, a generic type inside {@code}.

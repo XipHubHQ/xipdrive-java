@@ -193,8 +193,29 @@ class AnswersTest {
   }
 
   @Test
+  void anAnswerThatIsNoAuditTrailIsQuotedByNoError() {
+    for (String body :
+        new String[] {
+          "<html>signature=example</html>",
+          "{\"kind\":\"event\",\"seq\":41}\nsignature=example\n",
+          "{\"kind\":\"event\",\"seq\":41} signature=example\n",
+          "\"signature=example\""
+        }) {
+      ApiException thrown =
+          assertThrows(
+              ApiException.class,
+              () -> clientOf(StandIn.answering(200, body)).listAuditEvents(40L, 500));
+
+      assertEquals("The answer could not be read.", thrown.getMessage(), body);
+      assertNull(thrown.getResponseBody(), body);
+      assertNull(thrown.getCause(), body);
+    }
+  }
+
+  @Test
   void anAnswerThatCannotBeReadIsQuotedByNoError() {
-    for (String body : new String[] {"<html>signature=example</html>", "", "null"}) {
+    String trailed = "{\"id\":\"" + ID + "\"} signature=example";
+    for (String body : new String[] {"<html>signature=example</html>", trailed, "", "null"}) {
       ApiException thrown =
           assertThrows(
               ApiException.class, () -> clientOf(StandIn.answering(200, body)).getItem(ID));
