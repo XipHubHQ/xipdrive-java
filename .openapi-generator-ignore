@@ -1,0 +1,21 @@
+# What openapi-generator would write that the repository keeps as its own or doesn't keep: the
+# README and pom.xml are the repository's own, which builds with Maven alone, and the generator's CI
+# files, Gradle and sbt files, Android manifest, push script, docs, tests, copy of the document and
+# .gitignore aren't kept.
+README.md
+pom.xml
+.gitignore
+.github/**
+.travis.yml
+build.gradle
+build.sbt
+settings.gradle
+gradle.properties
+gradlew
+gradlew.bat
+gradle/**
+git_push.sh
+src/main/AndroidManifest.xml
+api/openapi.yaml
+docs/**
+src/test/**

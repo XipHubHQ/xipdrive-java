@@ -1,0 +1,37 @@
+# openapi-generator 7.17.0's settings for the SDK, which scripts/generate.sh passes it with the
+# document scripts/sdk-document.jq writes. artifactVersion names each release.
+
+# The JDK's own HTTP client, which leaves Jackson as all the SDK needs at run time.
+library: native
+groupId: com.xiphub
+artifactId: xipdrive-sdk
+artifactVersion: 0.1.0
+invokerPackage: com.xiphub.xipdrive.sdk
+apiPackage: com.xiphub.xipdrive.sdk.api
+modelPackage: com.xiphub.xipdrive.sdk.model
+# A request tells a member set to null from one left out: a file upload completed with a null
+# doc_type_id makes the file of no type, and one without the member takes its folder's.
+openApiNullable: true
+# Jakarta's annotations, which the build alone needs.
+useJakartaEe: true
+# No call takes an object in its query, so no model writes what it holds as one.
+supportUrlQuery: false
+hideGenerationTimestamp: true
+# Each call takes its parameters as one value too, so that a new optional parameter breaks no
+# caller.
+useSingleRequestParameter: true
+globalProperties:
+  apiTests: 'false'
+  modelTests: 'false'
+  apiDocs: 'false'
+  modelDocs: 'false'
+# Each shape written inside another keeps a type of its own, named for where it is.
+inlineSchemaOptions:
+  SKIP_SCHEMA_REUSE: 'true'
+# Java has an Error of its own: the API's refusal is ApiError.
+modelNameMappings:
+  Error: ApiError
+  Import: Import
+inlineSchemaNameMappings:
+  Error_error: ApiErrorObject
+  Error_error_details_inner: ApiErrorDetail
