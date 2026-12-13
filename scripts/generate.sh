@@ -92,7 +92,7 @@ if ! awk -v calls="$calls" '
       print "          localVarResponse.body().close();"
       print "          // The body is in no error: it may hold an address."
       print "          throw new ApiException("
-      print "              localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+      print "              localVarResponse.statusCode(), \"The answer could not be read.\");"
       print "        }"
       print "        if (localVarResponse.statusCode() != 302) {"
       print thrownLine
@@ -104,7 +104,7 @@ if ! awk -v calls="$calls" '
       print "        } catch (RuntimeException unread) {"
       print "          // Nothing of the error is kept: it may quote the signed address."
       print "          throw new ApiException("
-      print "              localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+      print "              localVarResponse.statusCode(), \"The answer could not be read.\");"
       print "        }"
       print "        return new ApiResponse<URI>("
       print "            localVarResponse.statusCode(), localVarResponse.headers().map(), location);"
@@ -161,7 +161,7 @@ if ! awk -v calls="$calls" '
         print "          }"
         print "          if (read == null || !read.isObject()) {"
         print "            throw new ApiException("
-        print "                localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+        print "                localVarResponse.statusCode(), \"The answer could not be read.\");"
         print "          }"
         print "        }"
         audit = 0
@@ -176,7 +176,7 @@ if ! awk -v calls="$calls" '
       print "        }"
       print "        if (responseValue == null) {"
       print "          throw new ApiException("
-      print "              localVarResponse.statusCode(), \"The answer could not be read.\", localVarResponse.headers(), null);"
+      print "              localVarResponse.statusCode(), \"The answer could not be read.\");"
       print "        }"
       quiet++
       next
@@ -193,6 +193,69 @@ if ! awk -v calls="$calls" '
   exit 1
 fi
 cat "$work/XipDriveApi.java" > "$sources/api/XipDriveApi.java"
+
+# Puts OWN in place of the lines GENERATED, which must be in the file once, or the run stops here.
+replace() {
+  if ! GENERATED=$2 OWN=$3 awk '
+      BEGIN { lines = split(ENVIRON["GENERATED"], want, "\n") }
+      !at && $0 == want[1] {
+        if (lines == 1) { print ENVIRON["OWN"]; replaced++ } else { at = 1 }
+        next
+      }
+      at {
+        if ($0 != want[++at]) exit 1
+        if (at == lines) { print ENVIRON["OWN"]; replaced++; at = 0 }
+        next
+      }
+      { print }
+      END { exit replaced != 1 }
+    ' "$1" > "$work/replaced"; then
+    echo "openapi-generator wrote $1 another way: see how to $4." >&2
+    exit 1
+  fi
+  cat "$work/replaced" > "$1"
+}
+
+# An error keeps a refusal of the API, read by the schema the document gives one, and nothing of any
+# other answer, whatever its status: not its body and not its headers, which may hold an address or
+# a key. No message quotes a body.
+replace "$sources/api/XipDriveApi.java" \
+'    String message = formatExceptionMessage(operationId, response.statusCode(), body);
+    return new ApiException(response.statusCode(), message, response.headers(), body);
+  }
+
+  private String formatExceptionMessage(String operationId, int statusCode, String body) {
+    if (body == null || body.isEmpty()) {
+      body = "[no body]";
+    }
+    return operationId + " call failed with: " + statusCode + " - " + body;
+  }' \
+'    if (!refusal(body)) {
+      return new ApiException(response.statusCode(), "The answer could not be read.");
+    }
+    String message = operationId + " call failed with: " + response.statusCode();
+    return new ApiException(response.statusCode(), message, response.headers(), body);
+  }
+
+  // Whether an answer is a refusal of the API, by the schema the document gives one.
+  private boolean refusal(String body) {
+    com.fasterxml.jackson.databind.JsonNode error;
+    try {
+      error = memberVarObjectMapper.readTree(body).path("error");
+    } catch (IOException | RuntimeException unread) {
+      return false;
+    }
+    boolean whole =
+        error.path("code").isTextual()
+            && error.path("details").isArray()
+            && error.path("request_id").isTextual()
+            && error.path("doc_url").isTextual();
+    for (com.fasterxml.jackson.databind.JsonNode detail : error.path("details")) {
+      whole = whole && detail.path("path").isTextual();
+    }
+    return whole;
+  }' \
+  "keep a refusal and nothing of any other answer"
 
 # The JSON reader takes the first value of an answer and leaves what follows it: an answer with
 # anything after its value can't be read either.

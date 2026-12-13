@@ -122,15 +122,30 @@ public class XipDriveApi {
         response.body() == null
             ? null
             : new String(response.body().readAllBytes(), StandardCharsets.UTF_8);
-    String message = formatExceptionMessage(operationId, response.statusCode(), body);
+    if (!refusal(body)) {
+      return new ApiException(response.statusCode(), "The answer could not be read.");
+    }
+    String message = operationId + " call failed with: " + response.statusCode();
     return new ApiException(response.statusCode(), message, response.headers(), body);
   }
 
-  private String formatExceptionMessage(String operationId, int statusCode, String body) {
-    if (body == null || body.isEmpty()) {
-      body = "[no body]";
+  // Whether an answer is a refusal of the API, by the schema the document gives one.
+  private boolean refusal(String body) {
+    com.fasterxml.jackson.databind.JsonNode error;
+    try {
+      error = memberVarObjectMapper.readTree(body).path("error");
+    } catch (IOException | RuntimeException unread) {
+      return false;
     }
-    return operationId + " call failed with: " + statusCode + " - " + body;
+    boolean whole =
+        error.path("code").isTextual()
+            && error.path("details").isArray()
+            && error.path("request_id").isTextual()
+            && error.path("doc_url").isTextual();
+    for (com.fasterxml.jackson.databind.JsonNode detail : error.path("details")) {
+      whole = whole && detail.path("path").isTextual();
+    }
+    return whole;
   }
 
   /**
@@ -319,7 +334,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -575,7 +590,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -824,7 +839,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -1056,7 +1071,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -1228,7 +1243,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -1402,7 +1417,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -1620,7 +1635,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -1810,7 +1825,7 @@ public class XipDriveApi {
           localVarResponse.body().close();
           // The body is in no error: it may hold an address.
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         if (localVarResponse.statusCode() != 302) {
           throw getApiException("getFileContent", localVarResponse);
@@ -1822,7 +1837,7 @@ public class XipDriveApi {
         } catch (RuntimeException unread) {
           // Nothing of the error is kept: it may quote the signed address.
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         return new ApiResponse<URI>(
             localVarResponse.statusCode(), localVarResponse.headers().map(), location);
@@ -2044,7 +2059,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -2245,7 +2260,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -2446,7 +2461,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -2647,7 +2662,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -2848,7 +2863,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -3063,7 +3078,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -3312,7 +3327,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -3546,7 +3561,7 @@ public class XipDriveApi {
           }
           if (read == null || !read.isObject()) {
             throw new ApiException(
-                localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+                localVarResponse.statusCode(), "The answer could not be read.");
           }
         }
         
@@ -3786,7 +3801,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -4039,7 +4054,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -4313,7 +4328,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -4615,7 +4630,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -4885,7 +4900,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -5145,7 +5160,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -5415,7 +5430,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -5667,7 +5682,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -5919,7 +5934,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -6175,7 +6190,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();
@@ -6431,7 +6446,7 @@ public class XipDriveApi {
         }
         if (responseValue == null) {
           throw new ApiException(
-              localVarResponse.statusCode(), "The answer could not be read.", localVarResponse.headers(), null);
+              localVarResponse.statusCode(), "The answer could not be read.");
         }
         
         localVarResponse.body().close();

@@ -175,7 +175,7 @@ class XipDriveTest {
 
   @Test
   void aDownloadsOtherAnswersAreErrorsThatQuoteNothing() {
-    for (int status : new int[] {200, 204, 301, 303, 307, 308}) {
+    for (int status : new int[] {200, 204, 301, 303, 307, 308, 403, 500}) {
       StandIn standIn =
           StandIn.answering(status, "https://storage.example.com/a?signature=example");
 
@@ -185,6 +185,7 @@ class XipDriveTest {
       assertEquals("The answer could not be read.", thrown.getMessage());
       assertEquals(status, thrown.getCode());
       assertEquals(null, thrown.getResponseBody());
+      assertEquals(null, thrown.getResponseHeaders());
       assertEquals(null, thrown.getCause());
     }
   }
@@ -229,17 +230,37 @@ class XipDriveTest {
     assertEquals(401, thrown.getCode());
     assertEquals(
         "authentication_failed", XipDrive.refusal(thrown).orElseThrow().getError().getCode());
-    assertFalse(thrown.getMessage().contains(KEY));
+    assertEquals("getItem call failed with: 401", thrown.getMessage());
   }
 
   @Test
-  void anErrorThatIsNoRefusalReadsAsNone() {
-    for (String body : new String[] {"", "<html></html>", "{}", "null", "[]"}) {
-      StandIn standIn = StandIn.answering(502, body);
+  void anAnswerThatIsNoRefusalLeavesNothingButItsStatus() {
+    for (int status : new int[] {301, 307, 400, 401, 404, 429, 500, 502, 503}) {
+      for (String body :
+          new String[] {
+            "",
+            "null",
+            "[]",
+            "{}",
+            "<html>signature=example</html>",
+            "{\"message\":\"signature=example\"}",
+            "{\"error\":{\"code\":\"signature=example\"}}",
+            REFUSAL.replace("\"details\":[]", "\"details\":[{}]"),
+            REFUSAL + " signature=example"
+          }) {
+        StandIn standIn =
+            StandIn.answering(status, body)
+                .with("Location", "https://storage.example.com/a?signature=example");
 
-      ApiException thrown = assertThrows(ApiException.class, () -> clientOf(standIn).getItem(ID));
+        ApiException thrown = assertThrows(ApiException.class, () -> clientOf(standIn).getItem(ID));
 
-      assertEquals(Optional.empty(), XipDrive.refusal(thrown), body);
+        assertEquals("The answer could not be read.", thrown.getMessage(), body);
+        assertEquals(status, thrown.getCode(), body);
+        assertEquals(null, thrown.getResponseBody(), body);
+        assertEquals(null, thrown.getResponseHeaders(), body);
+        assertEquals(null, thrown.getCause(), body);
+        assertEquals(Optional.empty(), XipDrive.refusal(thrown), body);
+      }
     }
   }
 }

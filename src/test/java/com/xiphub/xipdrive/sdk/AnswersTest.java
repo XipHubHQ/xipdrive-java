@@ -210,6 +210,7 @@ class AnswersTest {
 
       assertEquals("The answer could not be read.", thrown.getMessage(), body);
       assertNull(thrown.getResponseBody(), body);
+      assertNull(thrown.getResponseHeaders(), body);
       assertNull(thrown.getCause(), body);
     }
   }
@@ -224,6 +225,7 @@ class AnswersTest {
 
       assertEquals("The answer could not be read.", thrown.getMessage(), body);
       assertNull(thrown.getResponseBody(), body);
+      assertNull(thrown.getResponseHeaders(), body);
       assertNull(thrown.getCause(), body);
     }
   }
